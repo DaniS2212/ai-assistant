@@ -102,8 +102,9 @@ st.bar_chart(category_revenue, x_label="Category", y_label="Revenue (€)")
 
 # --- 7. Calculate the numbers for the AI assistant ------------------------
 
-# Important idea: pandas calculates all numbers, the AI only writes the answer.
-# So the AI cannot calculate wrong numbers.
+# Important idea: pandas calculates all totals, the AI only writes the answer
+# (it may compare the given numbers, but never invents new data).
+# So the AI cannot get the totals wrong.
 
 # This function takes a time period and returns its numbers as text:
 # total revenue, number of orders, revenue by category and revenue by region.
@@ -153,8 +154,12 @@ system_prompt = (
     "You are a sales assistant for the manager of an online shop. "
     "Today is " + str(today.date()) + ". "
     "The region filter in the dashboard is set to: " + selected_region + ". "
-    "Answer ONLY with the numbers below. Do not calculate new numbers and do not guess. "
-    "If a question cannot be answered with these numbers, say so and list which periods you have. "
+    "Answer only based on the numbers below. "
+    "You may compare these numbers with each other and give a short assessment, for example "
+    "whether the last 7 days are above or below the average week of the last 30 days, "
+    "or which category or region is strongest. "
+    "Never invent numbers that are not listed below. "
+    "If a question needs data you do not have, say so and list which periods you have. "
     "Keep answers short. Use a small table when you show revenue by category or region. "
     "All amounts are in EUR.\n\n"
     "SALES NUMBERS:\n" + sales_numbers
