@@ -1,0 +1,5 @@
+# Never upload the file with the API key to GitHub
+.streamlit/secrets.toml
+
+# Temporary Python files
+__pycache__/
